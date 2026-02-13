@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Ma Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+}
+
+h1 {
+    font-size: 2em;
+    color: white;
+}
+
+.buttons {
+    margin-top: 20px;
+    position: relative;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.2s, left 0.2s, top 0.2s;
+    position: absolute;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+    position: relative;
+}
+
+#noBtn {
+    background-color: #444;
+    color: white;
+}
+
+.cat {
+    position: absolute;
+    right: -120px;
+    top: 0;
+    font-size: 80px;
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    font-size: 1.5em;
+    color: white;
+    animation: fadeIn 1s forwards;
+}
+
+#warning {
+    display: none;
+    margin-top: 15px;
+    font-size: 1.2em;
+    color: yellow;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="cat">🐱</div>
+    <h1>Veux-tu être ma Valentine demain ? 💘</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Oui 💖</button>
+        <button id="noBtn">Non 😢</button>
+    </div>
+
+    <div id="message">
+        ça me fait plaisir alors je vois que tu as fait le bon choix ! A très vite des bisous 💌
+    </div>
+
+    <div id="warning">(je vois que tu as essayé de faire le mauvais choix, fait gaffe ! 😱)</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const warning = document.getElementById("warning");
+
+let attempts = 0; // compteur de tentatives
+const maxAttempts = 5;
+
+// Position d’origine du bouton "Non"
+const originLeft = noBtn.offsetLeft || 150; // si non défini, valeur arbitraire
+const originTop = noBtn.offsetTop || 0;
+
+// Fonction pour déplacer le bouton "Non" près de sa position d’origine
+function moveNoButton() {
+    if (attempts >= maxAttempts) return; // plus de mouvement après 5 essais
+
+    const offsetX = (Math.random() - 0.5) * 100; // ±50 px
+    const offsetY = (Math.random() - 0.5) * 50;  // ±25 px
+
+    noBtn.style.left = originLeft + offsetX + "px";
+    noBtn.style.top = originTop + offsetY + "px";
+
+    const rotateDeg = (Math.random() - 0.5) * 20; // rotation légère
+    const scale = 1 + Math.random() * 0.1; // léger agrandissement
+    noBtn.style.transform = `rotate(${rotateDeg}deg) scale(${scale})`;
+}
+
+// Déplacement au survol
+noBtn.addEventListener("mouseover", moveNoButton);
+
+// Clic sur "Non"
+noBtn.addEventListener("click", () => {
+    attempts++;
+    if (attempts < maxAttempts) {
+        moveNoButton(); // bouge le bouton à chaque clic
+    } else {
+        noBtn.style.display = "none"; // disparaît définitivement après 5 essais
+    }
+    warning.style.display = "block"; // affiche le petit message
+});
+
+// Clic sur "Oui"
+yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+});
+</script>
+
+</body>
+</html>
